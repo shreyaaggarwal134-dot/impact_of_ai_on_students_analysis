@@ -110,7 +110,7 @@ else:
     if "Weekly_GenAI_Hours" in df.columns:
         fig = px.histogram(df, x="Weekly_GenAI_Hours")
         st.plotly_chart(fig, use_container_width=True)
-        st.write("""Most students spend a moderate amount of time (0–10 hours) using Generative AI each week, while only a few students use AI extensively for more than 20–30 hours. """)
+        st.write("""- Most students spend a moderate amount of time (0–10 hours) using Generative AI each week, while only a few students use AI extensively for more than 20–30 hours. """)
         st.divider()
 
     if "Primary_Use_Case" in df.columns:
