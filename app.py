@@ -116,6 +116,12 @@ else:
     if "Primary_Use_Case" in df.columns:
         fig = px.pie(df, names="Primary_Use_Case")
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""
+        -  Debugging and Troubleshooting is the most common use case (24.6%), indicating that students frequently rely on AI to solve coding and technical problems.
+        -  Copywriting and Drafting account for a significant share (24%), suggesting that AI is widely used for assignments, reports, and content creation.
+        -  Ideation is another major use case (21.4%), showing that students use AI to generate ideas and enhance creativity.
+        -  Summarizing and Reading assistance (17.3%) demonstrates that AI helps students understand and condense study materials.
+        -  Direct Answer Generation has the lowest percentage (12.7%), implying that students are not solely dependent on AI for obtaining answers and may be using it more as a support tool. """)
         st.divider()
 
 
@@ -124,33 +130,49 @@ else:
         temp["GPA_Change"] = temp["Post_Semester_GPA"] - temp["Pre_Semester_GPA"]
         fig = px.scatter(temp, x="Weekly_GenAI_Hours", y="GPA_Change")
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""- The scatter plot suggests that AI usage has a mixed impact on academic performance. While many students experience slight improvements in GPA with moderate AI usage, there is no strong evidence that increased AI usage directly leads to better grades. This indicates that AI should be viewed as a supplementary learning tool rather than a guaranteed predictor of academic success.""")
         st.divider()
 
     if "Burnout_Risk_Level" in df.columns:
         burnout = (df['Burnout_Risk_Level'].value_counts().reset_index())
         fig = px.bar(burnout,x='Burnout_Risk_Level',y='count',color='Burnout_Risk_Level',color_discrete_sequence=px.colors.qualitative.Pastel,title='Distribution of Burnout Risk Levels')
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""
+        - Most students fall under the Medium burnout risk category, indicating that a significant proportion of students experience moderate levels of stress while using AI tools.
+        - The Low burnout risk group is the second largest, suggesting that many students are able to manage AI usage effectively without experiencing excessive stress.
+        - A considerable number of students are classified as High burnout risk, highlighting the need for increased awareness regarding mental health and responsible AI usage.
+        - The distribution suggests that burnout is a widespread concern among students and should be monitored by educational institutions.
+        - The presence of all three categories (Low, Medium, and High) demonstrates that students are affected differently by AI adoption, emphasizing the importance of personalized support systems.""" )
         st.divider()
 
     if "Paid_Subscription" in df.columns:
         fig = px.pie(df,names='Paid_Subscription',title='Paid Subscription Distribution',color_discrete_sequence=px.colors.qualitative.Pastel)
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""- The majority of students (57.7%) prefer free AI tools, indicating that cost and accessibility play a significant role in AI adoption among students. However, a considerable proportion (42.3%) are willing to invest in premium AI services, reflecting the growing importance of AI in education.""")
         st.divider()
 
     if "Burnout_Risk_Level" in df.columns and "Weekly_GenAI_Hours" in df.columns:
         fig = px.violin(df,x='Burnout_Risk_Level',y='Weekly_GenAI_Hours',color='Burnout_Risk_Level',color_discrete_sequence=px.colors.qualitative.Pastel2,title='Burnout Risk Across AI Usage Levels')
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""- The violin plot suggests that students with higher weekly GenAI usage are more likely to experience moderate to high burnout risk. However, burnout appears to be influenced by several factors in addition to AI usage.""")
         st.divider()
 
     if "Perceived_AI_Dependency" in df.columns and "Anxiety_Level_During_Exams" in df.columns:
         fig = px.scatter(df,x='Perceived_AI_Dependency',y='Anxiety_Level_During_Exams',color='Burnout_Risk_Level',color_discrete_sequence=px.colors.qualitative.Pastel,title='AI Dependency vs Anxiety')
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""- The scatter plot indicates that increased dependence on AI tools is associated with higher anxiety levels during examinations, particularly among students with a high burnout risk.""")
         st.divider()
 
     if "Year_of_Study" in df.columns:
         fig = px.histogram(data_frame=df,x="Year_of_Study",color="Major_Category",barmode="group",title="Major & Year-wise Trends",color_discrete_sequence=px.colors.qualitative.Pastel)
         fig.update_layout(xaxis_title="Year of Study",yaxis_title="Number of Students",template="plotly_white",title_x=0.5)
         st.plotly_chart(fig, use_container_width=True)
+        st.write("""
+        - STEM students dominate AI usage across all years of study, indicating that students from technical backgrounds are the primary adopters of AI tools.
+        - Business and Humanities students also show significant engagement with AI, suggesting that AI adoption is expanding beyond traditionally technical disciplines.
+        - Graduate students have comparatively lower representation across all majors, which may indicate a smaller sample size or different patterns of AI usage among postgraduate students.
+        - Freshman and Junior students exhibit high participation levels, demonstrating that AI tools are being adopted early in students' academic journeys.
+        - AI usage is widespread across diverse academic fields, highlighting the growing importance of AI literacy irrespective of a student's major.""")
         st.divider()                
                           
     st.info("Continue adding the remaining visualizations from the notebook in this section.")
